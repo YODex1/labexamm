@@ -52,7 +52,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color shadow;
 
   static const AppPalette light = AppPalette(
-    background: AppColors.lightBackground,
+    background: Color.fromARGB(255, 217, 210, 243),
     surface: AppColors.lightSurface,
     surfaceAlt: AppColors.lightSurfaceAlt,
     surfaceElevated: Colors.white,
