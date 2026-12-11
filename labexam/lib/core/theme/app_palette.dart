@@ -53,14 +53,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   static const AppPalette light = AppPalette(
     background: Color.fromARGB(255, 217, 210, 243),
-    surface: AppColors.lightSurface,
+    surface: Color.fromARGB(255, 226, 224, 224),
     surfaceAlt: AppColors.lightSurfaceAlt,
     surfaceElevated: Colors.white,
     textPrimary: AppColors.lightText,
     textSecondary: AppColors.lightMuted,
     border: AppColors.lightBorder,
     track: Color(0xFFE9E5F3),
-    primary: AppColors.primary,
+    primary: Color.fromARGB(255, 99, 66, 248),
     primarySoft: AppColors.lavenderSoft,
     mint: AppColors.mint,
     mintSoft: AppColors.mintSoft,
