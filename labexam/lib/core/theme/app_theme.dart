@@ -20,13 +20,13 @@ abstract final class AppTheme {
           brightness: brightness,
         ).copyWith(
           primary: palette.primary,
-          onPrimary: isDark ? const Color(0xFF0C1C46) : Colors.white,
+          onPrimary: isDark ? const Color(0xFF1B123D) : Colors.white,
           primaryContainer: palette.primarySoft,
           onPrimaryContainer: isDark
-              ? const Color(0xFFE4EDFF)
-              : const Color(0xFF10265A),
-          secondary: isDark ? const Color(0xFFB8D0FF) : AppColors.lavender,
-          onSecondary: const Color(0xFF0F2452),
+              ? const Color(0xFFE9E2FF)
+              : const Color(0xFF22124D),
+          secondary: isDark ? const Color(0xFFCDBEFF) : AppColors.lavender,
+          onSecondary: const Color(0xFF1C1040),
           secondaryContainer: palette.primarySoft,
           onSecondaryContainer: palette.textPrimary,
           tertiary: palette.mint,
@@ -296,7 +296,7 @@ abstract final class AppTheme {
             ? palette.surfaceElevated
             : const Color(0xFF201D36),
         contentTextStyle: textTheme.bodyMedium?.copyWith(color: Colors.white),
-        actionTextColor: isDark ? palette.primary : const Color(0xFFB8D0FF),
+        actionTextColor: isDark ? palette.primary : const Color(0xFFCDBEFF),
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         shape: RoundedRectangleBorder(
