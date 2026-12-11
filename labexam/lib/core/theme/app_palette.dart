@@ -72,7 +72,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     skySoft: AppColors.skySoft,
     teal: AppColors.teal,
     tealSoft: AppColors.tealSoft,
-    shadow: Color(0x146C4DF6),
+    shadow: Color(0x142563EB),
   );
 
   static const AppPalette dark = AppPalette(
@@ -84,8 +84,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     textSecondary: AppColors.darkMuted,
     border: AppColors.darkBorder,
     track: Color(0xFF2B2D40),
-    primary: Color(0xFFA28CFF),
-    primarySoft: Color(0xFF2A2452),
+    primary: Color(0xFF8FB4FF),
+    primarySoft: Color(0xFF1B2C4F),
     mint: Color(0xFF4EE2B5),
     mintSoft: Color(0xFF163B32),
     coral: Color(0xFFFF8499),

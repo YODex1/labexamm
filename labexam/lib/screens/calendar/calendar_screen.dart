@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/navigation/app_router.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/category_visuals.dart';
 import '../../core/utils/date_utils.dart';
@@ -600,13 +601,7 @@ class _DayCell extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
             decoration: BoxDecoration(
-              gradient: selected
-                  ? const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: <Color>[Color(0xFF7C5CFF), Color(0xFF5D3BEB)],
-                    )
-                  : null,
+              gradient: selected ? AppColors.primaryGradient : null,
               color: selected ? null : Colors.transparent,
               borderRadius: BorderRadius.circular(13),
               border: isToday && !selected

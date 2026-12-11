@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/navigation/app_router.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/category_visuals.dart';
 import '../../core/utils/date_utils.dart';
@@ -354,11 +355,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: <Color>[Color(0xFF8B6CFF), Color(0xFF5D3BEB)],
-                  ),
+                  gradient: AppColors.primaryGradient,
                   shape: BoxShape.circle,
                   border: Border.all(color: palette.surface, width: 3),
                   boxShadow: <BoxShadow>[

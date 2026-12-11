@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 /// Raw brand colors used across TaskMate.
 abstract final class AppColors {
-  static const Color primary = Color(0xFF6C4DF6);
-  static const Color primaryDeep = Color(0xFF4C2FD9);
-  static const Color primaryLight = Color(0xFF9B87FF);
-  static const Color lavender = Color(0xFFD9CCFF);
-  static const Color lavenderSoft = Color(0xFFEDE8FF);
+  static const Color primary = Color(0xFF2563EB);
+  static const Color primaryDeep = Color(0xFF1D4ED8);
+  static const Color primaryLight = Color(0xFF6FA0FF);
+  static const Color lavender = Color(0xFFC9DCFF);
+  static const Color lavenderSoft = Color(0xFFE8F1FF);
   static const Color mint = Color(0xFF2ED3A1);
   static const Color mintDeep = Color(0xFF14A87C);
   static const Color mintSoft = Color(0xFFD9F8ED);
@@ -37,13 +37,13 @@ abstract final class AppColors {
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF7C5CFF), Color(0xFF5D3BEB)],
+    colors: [Color(0xFF4885FF), Color(0xFF1D4ED8)],
   );
 
   static const LinearGradient violetGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF8B6CFF), Color(0xFF6C4DF6), Color(0xFF5A38DF)],
+    colors: [Color(0xFF5B94FF), Color(0xFF2563EB), Color(0xFF1B44C4)],
   );
 
   static const LinearGradient mintGradient = LinearGradient(
