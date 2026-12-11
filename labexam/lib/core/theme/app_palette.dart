@@ -52,9 +52,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color shadow;
 
   static const AppPalette light = AppPalette(
-    background: Color.fromARGB(255, 217, 210, 243),
+    background: Color.fromARGB(255, 79, 77, 87),
     surface: Color.fromARGB(255, 226, 224, 224),
-    surfaceAlt: AppColors.lightSurfaceAlt,
+    surfaceAlt: Color.fromARGB(255, 49, 21, 112),
     surfaceElevated: Colors.white,
     textPrimary: AppColors.lightText,
     textSecondary: AppColors.lightMuted,
@@ -62,7 +62,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     track: Color(0xFFE9E5F3),
     primary: Color.fromARGB(255, 99, 66, 248),
     primarySoft: AppColors.lavenderSoft,
-    mint: AppColors.mint,
+    mint: Color.fromARGB(255, 20, 119, 90),
     mintSoft: AppColors.mintSoft,
     coral: AppColors.coral,
     coralSoft: AppColors.coralSoft,
