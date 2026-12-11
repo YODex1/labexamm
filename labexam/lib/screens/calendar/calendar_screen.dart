@@ -447,7 +447,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  '$monthCompletedCount/${monthTaskCount}',
+                  '$monthCompletedCount/$monthTaskCount',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: palette.mint,
                     fontWeight: FontWeight.w700,

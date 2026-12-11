@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/navigation/app_router.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/category_visuals.dart';
 import '../../core/utils/date_utils.dart';
 import '../../models/task.dart';
 import '../../models/task_category.dart';
@@ -182,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-              _Content(top: 22, child: _buildCategoryFilters(context, stats)),
+              _Content(top: 22, child: _buildCategoryFilters(context)),
               if (visibleOverdue > 0) ...<Widget>[
                 const SizedBox(height: 16),
                 _Content(
@@ -403,7 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCategoryFilters(BuildContext context, dynamic stats) {
+  Widget _buildCategoryFilters(BuildContext context) {
     final TaskProvider provider = context.read<TaskProvider>();
     final Map<TaskCategory, int> counts = <TaskCategory, int>{
       for (final TaskCategory category in TaskCategory.values)

@@ -34,7 +34,6 @@ abstract final class TaskQueryService {
     String query = '',
     TaskSort sort = TaskSort.dueDate,
     bool ascending = true,
-    bool weekStartsMonday = true,
   }) {
     final String normalizedQuery = query.trim().toLowerCase();
     final DateTime now = DateTime.now();
@@ -97,12 +96,16 @@ abstract final class TaskQueryService {
         } else {
           result = a.dueDate!.compareTo(b.dueDate!);
         }
+        break;
       case TaskSort.priority:
         result = b.priority.rank.compareTo(a.priority.rank);
+        break;
       case TaskSort.created:
         result = b.createdAt.compareTo(a.createdAt);
+        break;
       case TaskSort.title:
         result = a.title.toLowerCase().compareTo(b.title.toLowerCase());
+        break;
     }
 
     if (!ascending) result = -result;

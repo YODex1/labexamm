@@ -245,8 +245,10 @@ class TaskCard extends StatelessWidget {
     switch (action) {
       case _TaskAction.edit:
         await AppRouter.openTaskForm(context, task: task);
+        break;
       case _TaskAction.toggle:
         await _toggleTask(context);
+        break;
       case _TaskAction.delete:
         final bool confirmed = await showConfirmDialog(
           context,
@@ -257,6 +259,7 @@ class TaskCard extends StatelessWidget {
         if (confirmed && context.mounted) {
           await _deleteTask(context);
         }
+        break;
     }
   }
 

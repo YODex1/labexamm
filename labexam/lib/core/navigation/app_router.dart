@@ -47,15 +47,18 @@ abstract final class AppRouter {
     if (outcome == null) return null;
 
     final BuildContext? messengerContext = AppKeys.navigatorKey.currentContext;
-    if (messengerContext != null) {
+    if (messengerContext != null && messengerContext.mounted) {
       final String message;
       switch (outcome) {
         case TaskFormOutcome.created:
           message = 'Task added to your day';
+          break;
         case TaskFormOutcome.updated:
           message = 'Task updated';
+          break;
         case TaskFormOutcome.deleted:
           message = 'Task deleted';
+          break;
       }
       showAppSnackBar(messengerContext, message);
     }

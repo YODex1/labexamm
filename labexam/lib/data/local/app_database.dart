@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
-import 'package:sqflite/sqflite.dart';
+import 'package:sqflite/sqflite.dart' show databaseFactorySqflitePlugin;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -24,6 +24,8 @@ class AppDatabase {
               defaultTargetPlatform == TargetPlatform.macOS)) {
         sqfliteFfiInit();
         databaseFactory = databaseFactoryFfi;
+      } else {
+        databaseFactory = databaseFactorySqflitePlugin;
       }
       _desktopInitialized = true;
     }

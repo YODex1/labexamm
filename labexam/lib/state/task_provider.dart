@@ -10,21 +10,20 @@ class TaskProvider extends ChangeNotifier {
   TaskProvider(
     this._repository,
     this._notifications, {
-    bool notificationsEnabled = true,
-  }) : _notificationsEnabled = notificationsEnabled;
+    this.notificationsEnabled = true,
+  });
 
   final TaskRepository _repository;
   final NotificationService _notifications;
 
   List<Task> _tasks = const <Task>[];
   bool _isLoading = false;
-  bool _notificationsEnabled;
+  bool notificationsEnabled;
 
   String? _errorMessage;
 
   List<Task> get tasks => List<Task>.unmodifiable(_tasks);
   bool get isLoading => _isLoading;
-  bool get notificationsEnabled => _notificationsEnabled;
   String? get errorMessage => _errorMessage;
   bool get hasError => _errorMessage != null;
 
@@ -60,7 +59,7 @@ class TaskProvider extends ChangeNotifier {
 
     try {
       _tasks = await _repository.getAll();
-      if (_notificationsEnabled) {
+      if (notificationsEnabled) {
         await _rescheduleAll();
       }
     } catch (error) {
@@ -83,7 +82,7 @@ class TaskProvider extends ChangeNotifier {
     final Task inserted = await _repository.insert(prepared);
     _tasks = <Task>[..._tasks, inserted];
     notifyListeners();
-    if (_notificationsEnabled) {
+    if (notificationsEnabled) {
       await _notifications.scheduleTaskReminder(inserted);
     }
   }
@@ -98,7 +97,7 @@ class TaskProvider extends ChangeNotifier {
       notifyListeners();
     }
     await _notifications.cancel(task.id ?? -1);
-    if (_notificationsEnabled) {
+    if (notificationsEnabled) {
       await _notifications.scheduleTaskReminder(task);
     }
   }
@@ -122,7 +121,7 @@ class TaskProvider extends ChangeNotifier {
     }
     if (updated.isCompleted) {
       await _notifications.cancel(id);
-    } else if (_notificationsEnabled) {
+    } else if (notificationsEnabled) {
       await _notifications.scheduleTaskReminder(updated);
     }
   }
@@ -170,8 +169,8 @@ class TaskProvider extends ChangeNotifier {
   }
 
   Future<void> setNotificationsEnabled(bool enabled) async {
-    if (_notificationsEnabled == enabled) return;
-    _notificationsEnabled = enabled;
+    if (notificationsEnabled == enabled) return;
+    notificationsEnabled = enabled;
     if (enabled) {
       await _rescheduleAll();
     } else {
@@ -189,7 +188,7 @@ class TaskProvider extends ChangeNotifier {
   }
 
   Future<void> rescheduleReminders() async {
-    if (!_notificationsEnabled) return;
+    if (!notificationsEnabled) return;
     await _rescheduleAll();
   }
 }

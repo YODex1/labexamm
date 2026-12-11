@@ -78,9 +78,9 @@ abstract final class StatsService {
       );
     }
 
-    final int weekStartOffset = weekStartsMonday ? 0 : 1;
-    final int daysSinceWeekStart =
-        (today.weekday - DateTime.monday + weekStartOffset + 7) % 7;
+    final int daysSinceWeekStart = weekStartsMonday
+        ? today.weekday - DateTime.monday
+        : today.weekday % DateTime.daysPerWeek;
     final DateTime currentWeekStart = today.subtract(
       Duration(days: daysSinceWeekStart),
     );

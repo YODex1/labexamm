@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 abstract final class AppDateUtils {
   static const List<String> _months = <String>[
@@ -169,8 +168,6 @@ abstract final class AppDateUtils {
     final int delta = (first.weekday - firstWeekday + 7) % 7;
     return first.subtract(Duration(days: delta));
   }
-
-  static String dayNumber(int day) => DateFormat('d').format(DateTime(2024, 1, day));
 
   static String weekdayShortFromIndex(int weekday) =>
       _shortWeekdays[(weekday - 1) % 7];

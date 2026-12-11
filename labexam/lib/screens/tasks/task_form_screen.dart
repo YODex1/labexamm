@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/navigation/task_form_outcome.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/category_visuals.dart';
 import '../../core/utils/date_utils.dart';
@@ -103,11 +102,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     }
   }
 
-  void _markDirty() {
-    if (_dirty) return;
-    setState(() => _dirty = true);
-  }
-
   @override
   void dispose() {
     _titleController
@@ -174,7 +168,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     FocusScope.of(context).unfocus();
     if (_dueDate == null) {
       await _pickDate();
-      if (_dueDate == null) return;
+      if (!mounted || _dueDate == null) return;
     }
     final TimeOfDay? picked = await showTimePicker(
       context: context,
