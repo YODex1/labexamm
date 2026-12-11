@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/navigation/app_keys.dart';
 import 'core/navigation/app_router.dart';
+import 'core/platform/database_factory_web_stub.dart'
+    if (dart.library.js_interop) 'core/platform/database_factory_web.dart';
 import 'data/local/app_database.dart';
 import 'data/repositories/settings_repository.dart';
 import 'data/repositories/task_repository.dart';
@@ -17,6 +19,8 @@ import 'state/task_provider.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
+  configureWebDatabaseFactory();
 
   final SharedPreferences preferences = await SharedPreferences.getInstance();
   final SettingsProvider settingsProvider = SettingsProvider(

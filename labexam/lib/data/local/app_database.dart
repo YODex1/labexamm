@@ -24,7 +24,7 @@ class AppDatabase {
               defaultTargetPlatform == TargetPlatform.macOS)) {
         sqfliteFfiInit();
         databaseFactory = databaseFactoryFfi;
-      } else {
+      } else if (!kIsWeb) {
         databaseFactory = databaseFactorySqflitePlugin;
       }
       _desktopInitialized = true;
